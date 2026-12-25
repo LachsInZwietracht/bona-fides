@@ -34,7 +34,8 @@ export async function generateMetadata({
   const articleUrl = `${baseUrl}/blog/${slug}`;
 
   return {
-    title: `${article.metadata.title} | Bona Fides Detektei`,
+    // Ohne Namenszusatz: den Seitennamen zeigt Google ohnehin über dem Treffer
+    title: { absolute: article.metadata.title },
     description: article.metadata.excerpt,
     keywords: article.metadata.keyword,
     authors: [{ name: 'Bona Fides Detektei' }],
@@ -266,10 +267,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <div className="relative z-10 prose prose-lg max-w-none">
                     <ReactMarkdown
                       components={{
+                        // Die H1 der Seite steht im Kopfbereich, hier bleibt nur die Optik
                         h1: ({ children }) => (
-                          <h1 className="mb-6 font-serif font-bold text-3xl text-black md:text-4xl border-b-4 border-amber-500 pb-4">
+                          <h2 className="mb-6 font-serif font-bold text-3xl text-black md:text-4xl border-b-4 border-amber-500 pb-4">
                             {children}
-                          </h1>
+                          </h2>
                         ),
                         h2: ({ children }) => (
                           <h2 className="mb-4 mt-12 font-serif font-bold text-2xl text-black md:text-3xl border-l-4 border-amber-500 pl-4">
