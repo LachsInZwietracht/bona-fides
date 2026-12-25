@@ -1,6 +1,6 @@
 import { Resend } from 'resend';
 import { NextRequest, NextResponse } from 'next/server';
-import { caseTypes, labelFor, urgencyOptions } from '@/lib/contact-options';
+import { caseTypes, labelFor, sourceOptions, urgencyOptions } from '@/lib/contact-options';
 
 /**
  * Empfänger der Formularanfragen. Über CONTACT_EMAIL überschreibbar,
@@ -44,6 +44,7 @@ export async function POST(request: NextRequest) {
       phone,
       caseType,
       urgency,
+      source,
       message,
       nda,
       consent,
@@ -64,11 +65,13 @@ export async function POST(request: NextRequest) {
 
     const caseTypeLabel = labelFor(caseTypes, caseType);
     const urgencyLabel = urgency ? labelFor(urgencyOptions, urgency) : 'Keine Angabe';
+    const sourceLabel = source ? labelFor(sourceOptions, source) : 'Keine Angabe';
     const isUrgent = urgency === 'immediate';
     const subjectPrefix = isUrgent ? '[EILT] ' : '';
     const organisation = company ? String(company) : 'Keine Angabe (ggf. Privatmandat)';
 
-    await resend.emails.send({
+    // Resend wirft bei Ablehnung nicht, sondern liefert den Fehler im Ergebnis zurück
+    const { error: sendError } = await resend.emails.send({
       from: 'Bona Fides Kontaktformular <onboarding@resend.dev>',
       to: contactRecipients,
       replyTo: email,
@@ -105,6 +108,7 @@ export async function POST(request: NextRequest) {
               ${row('FALLTYP:', escapeHtml(caseTypeLabel), true)}
               ${row('DRINGLICHKEIT:', escapeHtml(urgencyLabel), isUrgent)}
               ${row('NDA GEWÜNSCHT:', nda ? 'JA – vor dem Erstgespräch zusenden' : 'Nein', Boolean(nda))}
+              ${row('GEFUNDEN ÜBER:', escapeHtml(sourceLabel))}
             </table>
 
             <div style="border-bottom: 2px solid #C2B16D; padding-bottom: 10px; margin-bottom: 15px;">
@@ -127,6 +131,11 @@ export async function POST(request: NextRequest) {
         </div>
       `
     });
+
+    if (sendError) {
+      console.error('Contact email was not sent:', sendError);
+      return NextResponse.json({ error: 'Failed to send email' }, { status: 502 });
+    }
 
     return NextResponse.json({ message: 'Email sent successfully' }, { status: 200 });
   } catch (error) {
