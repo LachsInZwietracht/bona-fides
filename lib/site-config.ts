@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "BONA FIDES Detektei",
   legalName: "BONA FIDES Detektei",
   url: "https://www.bona-fides-detektei.de",
-  email: "ermittlungen@bona-fides-detektei.de",
+  email: "investigation@bona-fides-detektei.de",
   street: "Hahnenstraße 23",
   postalCode: "50354",
   city: "Hürth",
