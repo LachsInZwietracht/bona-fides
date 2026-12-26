@@ -7,6 +7,7 @@ import { b2bServices, services } from "@/lib/services-data";
 import { mailtoLink, siteConfig } from "@/lib/site-config";
 
 const companyLinks = [
+  { href: "/firma-pruefen", label: "Firma prüfen" },
   { href: "/about", label: "Über uns" },
   { href: "/team", label: "Unser Team" },
   { href: "/blog", label: "Fachbeiträge" },
