@@ -34,9 +34,9 @@ export function CaseFileHero() {
             <div className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-wide text-[#4c5451]">
               <FileSearch className="h-5 w-5 shrink-0" aria-hidden="true" /> Anonymisierte Fallstudie
             </div>
-            <span className="shrink-0 rounded-sm border border-[#58624c]/40 px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-[#45533e]">Abgeschlossen</span>
+            <span className="shrink-0 rounded-sm border border-[#58624c]/40 px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-[#45533e]">Due Diligence</span>
           </div>
-          <h2 id="case-file-title" className="mt-6 max-w-md font-serif text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Auf dem Papier war alles in Ordnung.</h2>
+          <h2 id="case-file-title" className="mt-6 max-w-md font-serif text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Auf dem Papier wirkte alles in Ordnung.</h2>
           <p className="mt-3 text-sm leading-relaxed text-[#4c5451] sm:text-base">Ein Finanzdienstleister wollte einen Geschäftspartner prüfen. Die Due Diligence führte zu einer ganz anderen Frage.</p>
           <p className="mt-7 border-b border-[#262b2c]/25 pb-2 font-mono text-[11px] font-medium uppercase tracking-wider text-[#4c5451]">Die Spuren</p>
           <div className="divide-y divide-[#262b2c]/20">
