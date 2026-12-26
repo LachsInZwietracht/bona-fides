@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Header } from "@/components/header"
+import { CaseFileHero } from "@/components/heroes/hero-case-file"
 import { Footer } from "@/components/footer"
 import { NoirShell } from "@/components/noir-shell"
 import { BlogCard } from "@/components/blog-card"
@@ -13,7 +14,6 @@ import {
   AssuranceSection,
   CaseStudySection,
   FaqSection,
-  HeroSection,
   PricingSection,
   ProcessSection,
   SegmentsSection,
@@ -115,14 +115,16 @@ export default function HomePage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
-        <HeroSection />
+        <CaseFileHero />
         <SegmentsSection />
         <ServicesSection />
         <LossLandscape />
         <ProcessSection />
         <PricingSection />
         <AssuranceSection />
-        <CaseStudySection />
+        <div id="fallakte" className="scroll-mt-24">
+          <CaseStudySection />
+        </div>
         <TestimonialsSection />
 
         {/* Aktuelles – serverseitig gerendert, damit die Artikel indexiert werden */}
