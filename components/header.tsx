@@ -11,6 +11,7 @@ import { mailtoLink, siteConfig } from "@/lib/site-config";
 const privateService = services.find((service) => service.audience === "b2c");
 
 const primaryLinks = [
+  { href: "/firma-pruefen", label: "Firma prüfen" },
   { href: "/about", label: "Über uns" },
   { href: "/team", label: "Team" },
   { href: "/blog", label: "Fachbeiträge" },

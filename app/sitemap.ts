@@ -55,6 +55,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    {
+      url: `${baseUrl}/firma-pruefen`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
     // Leistungsseiten sind die wichtigsten Einstiege für Unternehmensanfragen
     ...services.map((service) => ({
       url: `${baseUrl}/leistungen/${service.slug}`,
