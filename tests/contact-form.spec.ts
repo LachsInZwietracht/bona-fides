@@ -75,6 +75,9 @@ test.describe("Anfrageformular", () => {
       .getByLabel(/Sachverhalt/)
       .fill("Meldung aus dem Hinweisgebersystem zu möglichen Kick-back-Zahlungen im Einkauf.");
 
+    await form.getByTestId("source-trigger").click();
+    await page.getByRole("option", { name: /Fachbeitrag/ }).click();
+
     await form.getByLabel(/Vertraulichkeitsvereinbarung/).check();
     await form.getByLabel(/Ich willige ein/).check();
 
@@ -87,6 +90,7 @@ test.describe("Anfrageformular", () => {
       role: "Leitung Compliance",
       caseType: "internal-investigation",
       urgency: "immediate",
+      source: "article",
       nda: true,
       consent: true,
     });

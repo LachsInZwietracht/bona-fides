@@ -99,7 +99,7 @@ export function ContactSection() {
                         Secure Email
                       </h3>
                       <p className="font-crimson text-charcoal mb-2">
-                        info@bonafides.agency
+                        investigation@bona-fides-detektei.de
                       </p>
                       <p className="font-crimson text-sm text-charcoal/70">
                         Encrypted communication available

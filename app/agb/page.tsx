@@ -1,6 +1,7 @@
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Metadata } from "next";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "AGB – Geschäftsbedingungen für Ermittlungsmandate",
@@ -108,7 +109,7 @@ export default function AGBPage() {
                   </h3>
                   <p className="leading-relaxed">
                     Bei Fragen zu unseren AGB kontaktieren Sie uns gerne unter:
-                    ermittlungen@bonafides.agency
+                    {siteConfig.email}
                   </p>
                 </div>
               </div>

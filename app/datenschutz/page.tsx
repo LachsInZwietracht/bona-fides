@@ -1,6 +1,7 @@
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Metadata } from "next";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Datenschutz – DSGVO-konforme Verarbeitung",
@@ -67,7 +68,7 @@ export default function DatenschutzPage() {
                   </p>
                   <div className="bg-white/5 p-4 rounded border border-white/10">
                     <p>Bona Fides Detektei</p>
-                    <p>E-Mail: ermittlungen@bonafides.agency</p>
+                    <p>E-Mail: {siteConfig.email}</p>
                   </div>
                 </div>
 
@@ -249,7 +250,7 @@ export default function DatenschutzPage() {
                   </p>
                   <div className="bg-white/5 p-4 rounded border border-white/10">
                     <p>Bona Fides Detektei</p>
-                    <p>E-Mail: ermittlungen@bonafides.agency</p>
+                    <p>E-Mail: {siteConfig.email}</p>
                   </div>
                   <p className="mt-4 text-xs text-gray-400">
                     Stand dieser Datenschutzerklärung: Dezember 2024

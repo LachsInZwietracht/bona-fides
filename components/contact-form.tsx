@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { caseTypes, urgencyOptions } from "@/lib/contact-options"
+import { caseTypes, sourceOptions, urgencyOptions } from "@/lib/contact-options"
 import { mailtoLink, siteConfig } from "@/lib/site-config"
 
 const initialForm = {
@@ -25,6 +25,7 @@ const initialForm = {
   phone: "",
   caseType: "",
   urgency: "",
+  source: "",
   message: "",
   nda: false,
   consent: false,
@@ -281,6 +282,28 @@ export function ContactForm() {
                   aria-invalid={Boolean(errors.message)}
                 />
                 {errors.message && <p className="mt-1 text-xs text-red-400">{errors.message}</p>}
+              </div>
+
+              <div>
+                <span className="mb-2 block text-sm font-medium text-gray-300">
+                  Wie haben Sie uns gefunden?
+                </span>
+                <Select value={formData.source} onValueChange={(value) => update("source", value)}>
+                  <SelectTrigger
+                    data-testid="source-trigger"
+                    aria-label="Wie haben Sie uns gefunden?"
+                    className="data-[size=default]:h-11 w-full border-white/15 bg-white/5 text-white"
+                  >
+                    <SelectValue placeholder="Bitte wählen (freiwillig)" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {sourceOptions.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="space-y-3 border-t border-white/10 pt-5">

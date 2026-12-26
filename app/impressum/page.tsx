@@ -1,17 +1,18 @@
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Metadata } from "next";
+import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Impressum",
-  description: "Impressum und Anbieterkennung der BONA FIDES Detektei nach § 5 TMG. Digitale Detektei für Unternehmen und Versicherer.",
+  description: "Impressum und Anbieterkennung der BONA FIDES Detektei nach § 5 DDG. Digitale Detektei für Unternehmen und Versicherer.",
   keywords: "Impressum, Anbieterkennzeichnung, Kontakt, BONA FIDES Detektei",
   alternates: {
     canonical: '/impressum',
   },
   openGraph: {
     title: "Impressum - BONA FIDES Detektei",
-    description: "Impressum und Anbieterkennung der BONA FIDES Detektei nach § 5 TMG.",
+    description: "Impressum und Anbieterkennung der BONA FIDES Detektei nach § 5 DDG.",
     url: '/impressum',
     siteName: 'Bona Fides Detektei',
     locale: 'de_DE',
@@ -49,7 +50,7 @@ export default function ImpressumPage() {
                 IMPRESSUM
               </h1>
               <p className="text-xl font-mono text-gray-300 max-w-2xl mx-auto">
-                Anbieterkennung nach § 5 TMG
+                Anbieterkennung nach § 5 DDG
               </p>
             </div>
 
@@ -83,7 +84,7 @@ export default function ImpressumPage() {
                     Kontakt
                   </h3>
                   <div className="space-y-2">
-                    <p>E-Mail: ermittlungen@bonafides.agency</p>
+                    <p>E-Mail: {siteConfig.email}</p>
                     <p>Web: https://www.bona-fides-detektei.de</p>
                   </div>
                 </div>
@@ -95,8 +96,8 @@ export default function ImpressumPage() {
                   <p className="leading-relaxed">
                     Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt.
                     Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir
-                    jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG
-                    für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.
+                    jedoch keine Gewähr übernehmen. Für eigene Inhalte auf diesen Seiten sind wir
+                    nach den allgemeinen Gesetzen verantwortlich.
                   </p>
                 </div>
               </div>

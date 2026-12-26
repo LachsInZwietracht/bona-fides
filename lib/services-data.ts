@@ -57,7 +57,7 @@ export const services: Service[] = [
     h1: "Wirtschaftsdetektei für Unternehmen",
     kicker: "Wirtschaftsermittlungen",
     lead: "Wenn Zahlen, Warenbestände oder Aussagen nicht zusammenpassen, brauchen Sie keine Vermutung, sondern einen belastbaren Sachverhalt. Wir klären Wirtschaftsdelikte im Unternehmen strukturiert auf – ohne dass der Betrieb davon erfährt, solange das nicht gewollt ist.",
-    metaTitle: "Wirtschaftsdetektei für Unternehmen",
+    metaTitle: "Wirtschaftsdetektei bei Untreue und Korruption",
     metaDescription:
       "Wirtschaftsdetektei für Unternehmen: Aufklärung von Untreue, Diebstahl, Korruption und Wirtschaftsbetrug. Gerichtsverwertbar dokumentiert, DSGVO-konform, bundesweit. Erste Einschätzung binnen 24 Stunden.",
     keywords: [

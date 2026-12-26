@@ -23,6 +23,16 @@ export const urgencyOptions: ContactOption[] = [
   { value: "orientation", label: "Zunächst nur Orientierung" },
 ]
 
+/** Freiwillige Angabe – zeigt, welcher Weg Anfragen bringt. */
+export const sourceOptions: ContactOption[] = [
+  { value: "google", label: "Google-Suche" },
+  { value: "ai-assistant", label: "KI-Assistent, z. B. ChatGPT" },
+  { value: "article", label: "Fachbeitrag oder Fallstudie" },
+  { value: "recommendation", label: "Empfehlung" },
+  { value: "linkedin", label: "LinkedIn" },
+  { value: "other", label: "Anderer Weg" },
+]
+
 export function labelFor(options: ContactOption[], value: string): string {
   return options.find((option) => option.value === value)?.label ?? value
 }
